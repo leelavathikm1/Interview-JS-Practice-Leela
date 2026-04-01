@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Quiz App</h2>
+    <div id="app"></div>
+    <script>
+      const questions = [
+        {
+          id: 1,
+          question: "What Is Javascript",
+          options: ["language", "DataBase", "OS", "Browser"],
+          answer: "Language",
+        },
+        {
+          id: 2,
+          question: "Which is frontend framework?",
+          options: ["Node", "React", "MongoDB", "Express"],
+          answer: "React",
+        },
+        {
+          id: 3,
+          question: "2 + 5 = ?",
+          options: ["5", "6", "7", "8"],
+          answer: "7",
+        },
+      ];
+
+      let state = {
+        currentIndex: 0,
+        answers: new Array(questions.length).fill(null),
+        submited: false,
+      };
+
+      const app = document.getElementById("app");
+
+      function render() {
+        const q = questions[state.currentIndex];
+
+        let optionsHTML = "";
+
+        q.options.forEach((opt) => {
+          const isSelected = state.answers[state.currentIndex] === opt;
+          let className = "option";
+          if (state.submitted) {
+            if (opt === q.answer) className += "correct";
+            else if (isSelected) className += "wrong";
+          }
+
+          optionsHTML += `
+          <lable class=${className}>
+            <input type="radio" 
+            name="q" 
+            ${isSelected ? "checked" : ""} 
+            ${state.submitted ? "disabled" : ""}
+            onchange="selectAnswer('${opt}')">
+            ${opt}
+          </label>
+            `;
+        });
+      }
+    </script>
+  </body>
+</html>
